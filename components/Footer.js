@@ -16,8 +16,8 @@ export default function Footer() {
             <ul>
               <li><Link href="/">Home</Link></li>
               <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/#services">Services</Link></li>
-              <li><Link href="/#team">Team</Link></li>
+              <li><Link href="/services">Services</Link></li>
+              <li><Link href="/team">Team</Link></li>
               <li><Link href="/blog">Insights</Link></li>
             </ul>
           </div>
@@ -26,7 +26,9 @@ export default function Footer() {
             <ul>
               <li><a href="tel:+912240053344">+91 22-40053344</a></li>
               <li>Mumbai, India</li>
-              <li><Link href="/#contact">General Inquiry Form</Link></li>
+              <li><Link href="/contact">General Inquiry Form</Link></li>
+              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link href="/terms">Terms &amp; Conditions</Link></li>
             </ul>
           </div>
         </div>

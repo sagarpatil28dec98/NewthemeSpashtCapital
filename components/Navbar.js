@@ -31,16 +31,16 @@ export default function Navbar() {
           <Link href="/about" className={pathname === '/about' ? 'active' : ''} onClick={() => setOpen(false)}>
             About Us
           </Link>
-          <Link href="/#services" onClick={() => setOpen(false)}>
+          <Link href="/services" className={pathname === '/services' ? 'active' : ''} onClick={() => setOpen(false)}>
             Services
           </Link>
-          <Link href="/#team" onClick={() => setOpen(false)}>
+          <Link href="/team" className={pathname === '/team' ? 'active' : ''} onClick={() => setOpen(false)}>
             Team
           </Link>
           <Link href="/blog" className={pathname === '/blog' ? 'active' : ''} onClick={() => setOpen(false)}>
             Insights
           </Link>
-          <Link href="/#contact" className="nav-cta" onClick={() => setOpen(false)}>
+          <Link href="/contact" className="nav-cta" onClick={() => setOpen(false)}>
             Contact Us
           </Link>
         </nav>
