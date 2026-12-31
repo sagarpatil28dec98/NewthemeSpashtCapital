@@ -104,6 +104,12 @@ export default function AdminDashboard() {
     location: 'Mumbai, Maharashtra, India',
   });
   const [saveMsg, setSaveMsg] = useState('');
+  const [toast, setToast] = useState('');
+
+  const notify = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3000);
+  };
   const [brandFooter, setBrandFooter] = useState({
     logoUrl: '',
     brandName: 'Spasht Capital',
@@ -227,6 +233,26 @@ export default function AdminDashboard() {
       </header>
 
       <div className="admin-container">
+        {toast && (
+          <div
+            style={{
+              position: 'fixed',
+              bottom: '24px',
+              right: '24px',
+              background: '#0d241c',
+              color: '#fff',
+              padding: '0.85rem 1.25rem',
+              borderRadius: '6px',
+              borderLeft: '4px solid #b89550',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+              zIndex: 9999,
+              fontWeight: 600,
+              fontSize: '0.9rem',
+            }}
+          >
+            {toast}
+          </div>
+        )}
         <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
           <button className={`btn ${tab === 'home' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('home')}>
             Home
@@ -262,12 +288,10 @@ export default function AdminDashboard() {
             <div style={{ marginBottom: '1rem' }}>
               <button
                 className="btn btn-primary"
-                onClick={() =>
-                  setHomeData((prev) => ({
+                onClick={() => { setHomeData((prev) => ({
                     ...prev,
                     slides: [...prev.slides, { id: Date.now(), eyebrow: 'Brand Line', title: 'New Banner Headline', desc: 'Banner description.' }],
-                  }))
-                }
+                  })); notify('Added: Banner Slide'); }}
               >
                 + Add Banner Slide
               </button>
@@ -313,7 +337,7 @@ export default function AdminDashboard() {
                 />
                 <button
                   className="btn btn-secondary"
-                  onClick={() => setHomeData((prev) => ({ ...prev, slides: prev.slides.filter((x) => x.id !== sl.id) }))}
+                  onClick={() => { setHomeData((prev) => ({ ...prev, slides: prev.slides.filter((x) => x.id !== sl.id) })); notify('Removed: Banner Slide'); }}
                 >
                   Remove Slide
                 </button>
@@ -367,12 +391,10 @@ export default function AdminDashboard() {
             <div style={{ marginBottom: '1rem' }}>
               <button
                 className="btn btn-primary"
-                onClick={() =>
-                  setPrinciples((prev) => [
+                onClick={() => { setPrinciples((prev) => [
                     ...prev,
                     { id: Date.now(), num: `0${prev.length + 1}`, title: 'New Principle', desc: 'Description to be added.' },
-                  ])
-                }
+                  ]); notify('Added: Principle'); }}
               >
                 + Add Principle
               </button>
@@ -397,7 +419,7 @@ export default function AdminDashboard() {
                 />
                 <button
                   className="btn btn-secondary"
-                  onClick={() => setPrinciples((prev) => prev.filter((x) => x.id !== p.id))}
+                  onClick={() => { setPrinciples((prev) => prev.filter((x) => x.id !== p.id)); notify('Removed: Principle'); }}
                 >
                   Remove
                 </button>
@@ -420,12 +442,10 @@ export default function AdminDashboard() {
             <div style={{ marginBottom: '1rem' }}>
               <button
                 className="btn btn-primary"
-                onClick={() =>
-                  setServicesData((prev) => [
+                onClick={() => { setServicesData((prev) => [
                     ...prev,
                     { id: Date.now(), title: 'New Capability', desc: 'Description to be added.' },
-                  ])
-                }
+                  ]); notify('Added: Service'); }}
               >
                 + Add Service
               </button>
@@ -445,7 +465,7 @@ export default function AdminDashboard() {
                 />
                 <button
                   className="btn btn-secondary"
-                  onClick={() => setServicesData((prev) => prev.filter((x) => x.id !== s.id))}
+                  onClick={() => { setServicesData((prev) => prev.filter((x) => x.id !== s.id)); notify('Removed: Service'); }}
                 >
                   Remove
                 </button>
@@ -505,7 +525,7 @@ export default function AdminDashboard() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setPosts((p) => [...p, { id: Date.now(), ...newPost }]);
-                setNewPost({ category: '', title: '', summary: '' });
+                setNewPost({ category: '', title: '', summary: '' }); notify('Added: Article');
               }}
             >
               <h3 style={{ marginBottom: '1rem' }}>Add Educational Article</h3>
@@ -523,7 +543,7 @@ export default function AdminDashboard() {
                 <small style={{ color: 'var(--accent)', fontWeight: 700 }}>{post.category}</small>
                 <h3>{post.title}</h3>
                 <p style={{ margin: '0.5rem 0 1rem' }}>{post.summary}</p>
-                <button className="btn btn-secondary" onClick={() => setPosts((p) => p.filter((x) => x.id !== post.id))}>Remove</button>
+                <button className="btn btn-secondary" onClick={() => { setPosts((p) => p.filter((x) => x.id !== post.id)); notify('Removed: Article'); }}>Remove</button>
               </div>
             ))}
           </>
@@ -543,12 +563,10 @@ export default function AdminDashboard() {
             <div style={{ marginBottom: '1rem' }}>
               <button
                 className="btn btn-primary"
-                onClick={() =>
-                  setTeam((prev) => [
+                onClick={() => { setTeam((prev) => [
                     ...prev,
                     { id: Date.now(), name: 'New Team Member', role: 'Role', bio: 'Background bio (2–3 lines).', photoUrl: '' },
-                  ])
-                }
+                  ]); notify('Added: Team Member'); }}
               >
                 + Add Team Member
               </button>
@@ -582,7 +600,7 @@ export default function AdminDashboard() {
                 />
                 <button
                   className="btn btn-secondary"
-                  onClick={() => setTeam((prev) => prev.filter((x) => x.id !== m.id))}
+                  onClick={() => { setTeam((prev) => prev.filter((x) => x.id !== m.id)); notify('Removed: Team Member'); }}
                 >
                   Remove
                 </button>
@@ -605,12 +623,10 @@ export default function AdminDashboard() {
             <div style={{ marginBottom: '1rem' }}>
               <button
                 className="btn btn-primary"
-                onClick={() =>
-                  setGallery((prev) => [
+                onClick={() => { setGallery((prev) => [
                     ...prev,
                     { id: Date.now(), title: 'New Office Photo', photoUrl: '' },
-                  ])
-                }
+                  ]); notify('Added: Gallery Item'); }}
               >
                 + Add Gallery Item
               </button>
@@ -633,7 +649,7 @@ export default function AdminDashboard() {
                 />
                 <button
                   className="btn btn-secondary"
-                  onClick={() => setGallery((prev) => prev.filter((x) => x.id !== g.id))}
+                  onClick={() => { setGallery((prev) => prev.filter((x) => x.id !== g.id)); notify('Removed: Gallery Item'); }}
                 >
                   Remove
                 </button>
