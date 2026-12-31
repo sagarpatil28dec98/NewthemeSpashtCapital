@@ -300,6 +300,7 @@ export default function HomePage() {
                 <img src="/images/office-mumbai.jpg" alt="Spasht Capital Mumbai Office" />
                 <div className="gallery-overlay">
                   <div className="gallery-caption">Mumbai Office</div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--gold-400)', display: 'block', marginTop: '0.2rem' }}>View Details &rarr;</span>
                 </div>
               </Link>
             </Reveal>
@@ -308,6 +309,7 @@ export default function HomePage() {
                 <img src="/images/office-library.jpg" alt="Research Library" />
                 <div className="gallery-overlay">
                   <div className="gallery-caption">Research Library</div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--gold-400)', display: 'block', marginTop: '0.2rem' }}>View Details &rarr;</span>
                 </div>
               </Link>
             </Reveal>
@@ -316,6 +318,7 @@ export default function HomePage() {
                 <img src="/images/office-boardroom.jpg" alt="Team and Boardroom" />
                 <div className="gallery-overlay">
                   <div className="gallery-caption">Team &amp; Boardroom</div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--gold-400)', display: 'block', marginTop: '0.2rem' }}>View Details &rarr;</span>
                 </div>
               </Link>
             </Reveal>

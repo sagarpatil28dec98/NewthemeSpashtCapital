@@ -100,6 +100,9 @@ export default function TeamPage() {
                 {g.photoUrl && <img src={g.photoUrl} alt={g.title} />}
                 <div className="gallery-overlay">
                   <div className="gallery-caption">{g.title}</div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--gold-400)', display: 'block', marginTop: '0.2rem' }}>
+                    View Details &rarr;
+                  </span>
                 </div>
               </Link>
             ))}
