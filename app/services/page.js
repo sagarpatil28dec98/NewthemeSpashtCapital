@@ -46,7 +46,7 @@ export default function ServicesPage() {
   const [principles, setPrinciples] = useState(DEFAULT_PRINCIPLES);
 
   useEffect(() => {
-    fetch('/api/content')
+    fetch('/api/content', { cache: 'no-store' })
       .then((r) => r.json())
       .then((data) => {
         if (data?.servicesHeader) setHeader(data.servicesHeader);
@@ -71,12 +71,10 @@ export default function ServicesPage() {
         <div className="container">
           <div className="grid-3">
             {services.map((s, i) => (
-              <Reveal key={s.id || i} delay={i * 70}>
-                <div className="card">
-                  <h3>{s.title}</h3>
-                  <p>{s.desc}</p>
-                </div>
-              </Reveal>
+              <div key={s.id || i} className="card">
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -92,13 +90,11 @@ export default function ServicesPage() {
           </Reveal>
           <div className="grid-4">
             {principles.map((p, i) => (
-              <Reveal key={p.id || i} delay={i * 70}>
-                <div className="card">
-                  <div className="card-number">{p.num}</div>
-                  <h3>{p.title}</h3>
-                  <p>{p.desc}</p>
-                </div>
-              </Reveal>
+              <div key={p.id || i} className="card">
+                <div className="card-number">{p.num}</div>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+              </div>
             ))}
           </div>
         </div>
