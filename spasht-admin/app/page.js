@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const INITIAL_POSTS = [
   {
@@ -105,6 +105,28 @@ export default function AdminDashboard() {
   });
   const [saveMsg, setSaveMsg] = useState('');
   const [toast, setToast] = useState('');
+
+  useEffect(() => {
+    fetch('https://newthemespashtcapital.onrender.com/api/content', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.homeData) setHomeData(data.homeData);
+        if (data?.aboutData) setAboutData(data.aboutData);
+        if (data?.principlesHeader) setPrinciplesHeader(data.principlesHeader);
+        if (Array.isArray(data?.principles) && data.principles.length > 0) setPrinciples(data.principles);
+        if (data?.servicesHeader) setServicesHeader(data.servicesHeader);
+        if (Array.isArray(data?.servicesData) && data.servicesData.length > 0) setServicesData(data.servicesData);
+        if (data?.teamHeader) setTeamHeader(data.teamHeader);
+        if (Array.isArray(data?.team) && data.team.length > 0) setTeam(data.team);
+        if (data?.galleryHeader) setGalleryHeader(data.galleryHeader);
+        if (Array.isArray(data?.gallery) && data.gallery.length > 0) setGallery(data.gallery);
+        if (data?.insightsHeader) setInsightsHeader(data.insightsHeader);
+        if (Array.isArray(data?.posts) && data.posts.length > 0) setPosts(data.posts);
+        if (data?.contactData) setContactData(data.contactData);
+        if (data?.brandFooter) setBrandFooter(data.brandFooter);
+      })
+      .catch(() => {});
+  }, []);
 
   const notify = (msg) => {
     setToast(msg);
