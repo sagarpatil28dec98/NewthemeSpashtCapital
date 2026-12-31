@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Reveal from '../../components/Reveal';
 
 const DEFAULT_HEADER = {
@@ -74,7 +75,12 @@ export default function ServicesPage() {
         <div className="container">
           <div className="grid-3">
             {services.map((s, i) => (
-              <div key={s.id || i} className="card" style={{ padding: 0, overflow: 'hidden' }}>
+              <Link
+                key={s.id || i}
+                href={`/services/${s.id || i + 1}`}
+                className="card"
+                style={{ padding: 0, overflow: 'hidden', display: 'block' }}
+              >
                 {s.imageUrl && (
                   <img
                     src={s.imageUrl}
@@ -85,8 +91,11 @@ export default function ServicesPage() {
                 <div style={{ padding: '2rem' }}>
                   <h3>{s.title}</h3>
                   <p>{s.desc}</p>
+                  <span style={{ display: 'inline-block', marginTop: '0.75rem', color: 'var(--gold-500)', fontWeight: 600, fontSize: '0.9rem' }}>
+                    Read More &rarr;
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

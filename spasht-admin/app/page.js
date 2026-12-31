@@ -498,6 +498,13 @@ export default function AdminDashboard() {
                   value={s.desc}
                   onChange={(e) => setServicesData((prev) => prev.map((x) => (x.id === s.id ? { ...x, desc: e.target.value } : x)))}
                 />
+                <label>Detailed Page Description</label>
+                <textarea
+                  rows="3"
+                  value={s.details || ''}
+                  placeholder="Full description shown when user clicks this service card"
+                  onChange={(e) => setServicesData((prev) => prev.map((x) => (x.id === s.id ? { ...x, details: e.target.value } : x)))}
+                />
                 <button
                   className="btn btn-secondary"
                   onClick={() => { setServicesData((prev) => prev.filter((x) => x.id !== s.id)); notify('Removed: Service'); }}
