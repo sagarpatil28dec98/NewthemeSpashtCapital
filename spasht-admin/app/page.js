@@ -89,9 +89,9 @@ export default function AdminDashboard() {
     subtitle: 'Spasht Capital Private Limited focuses on disciplined, research-driven investment management.',
   });
   const [servicesData, setServicesData] = useState([
-    { id: 1, title: 'Fundamental Business Research', desc: 'In-depth primary and secondary research evaluating business models, competitive positioning, industry structure, and management governance.' },
-    { id: 2, title: 'Long-Term Portfolio Construction', desc: 'Thoughtful capital allocation focused on building concentrated, high-conviction portfolios designed for multi-year compounding.' },
-    { id: 3, title: 'Risk Management & Governance', desc: 'Structured downside assessment, continuous position monitoring, and transparent communication with stakeholders.' },
+    { id: 1, title: 'Fundamental Business Research', desc: 'In-depth primary and secondary research evaluating business models, competitive positioning, industry structure, and management governance.', imageUrl: '/images/office-library.jpg' },
+    { id: 2, title: 'Long-Term Portfolio Construction', desc: 'Thoughtful capital allocation focused on building concentrated, high-conviction portfolios designed for multi-year compounding.', imageUrl: '/images/office-mumbai.jpg' },
+    { id: 3, title: 'Risk Management & Governance', desc: 'Structured downside assessment, continuous position monitoring, and transparent communication with stakeholders.', imageUrl: '/images/office-boardroom.jpg' },
   ]);
   const [contactData, setContactData] = useState({
     eyebrow: 'Contact Us',
@@ -478,6 +478,15 @@ export default function AdminDashboard() {
             </div>
             {servicesData.map((s) => (
               <div key={s.id} className="card">
+                {s.imageUrl && (
+                  <img src={s.imageUrl} alt={s.title} style={{ width: '240px', height: '140px', objectFit: 'cover', borderRadius: '6px', marginBottom: '0.75rem' }} />
+                )}
+                <label>Upload Service Image</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(e.target.files?.[0], (url) => setServicesData((prev) => prev.map((x) => (x.id === s.id ? { ...x, imageUrl: url } : x))))}
+                />
                 <label>Service Title</label>
                 <input
                   value={s.title}

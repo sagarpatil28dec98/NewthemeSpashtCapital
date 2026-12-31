@@ -14,16 +14,19 @@ const DEFAULT_SERVICES = [
     id: 1,
     title: 'Fundamental Business Research',
     desc: 'In-depth primary and secondary research evaluating business models, competitive positioning, industry structure, and management governance.',
+    imageUrl: '/images/office-library.jpg',
   },
   {
     id: 2,
     title: 'Long-Term Portfolio Construction',
     desc: 'Thoughtful capital allocation focused on building concentrated, high-conviction portfolios designed for multi-year compounding.',
+    imageUrl: '/images/office-mumbai.jpg',
   },
   {
     id: 3,
     title: 'Risk Management & Governance',
     desc: 'Structured downside assessment, continuous position monitoring, and transparent communication with stakeholders.',
+    imageUrl: '/images/office-boardroom.jpg',
   },
 ];
 
@@ -71,9 +74,18 @@ export default function ServicesPage() {
         <div className="container">
           <div className="grid-3">
             {services.map((s, i) => (
-              <div key={s.id || i} className="card">
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
+              <div key={s.id || i} className="card" style={{ padding: 0, overflow: 'hidden' }}>
+                {s.imageUrl && (
+                  <img
+                    src={s.imageUrl}
+                    alt={s.title}
+                    style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }}
+                  />
+                )}
+                <div style={{ padding: '2rem' }}>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
               </div>
             ))}
           </div>

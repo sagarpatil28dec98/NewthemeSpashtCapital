@@ -44,12 +44,36 @@ export default function HomePage() {
     { id: 4, num: '04', title: 'Alignment.', desc: "Our own capital will sit alongside our investors' capital." },
   ]);
 
+  const [services, setServices] = useState([
+    {
+      id: 1,
+      title: 'Fundamental Business Research',
+      desc: 'In-depth primary and secondary research evaluating business models, competitive positioning, industry structure, and management governance.',
+      imageUrl: '/images/office-library.jpg',
+    },
+    {
+      id: 2,
+      title: 'Long-Term Portfolio Construction',
+      desc: 'Thoughtful capital allocation focused on building concentrated, high-conviction portfolios designed for multi-year compounding.',
+      imageUrl: '/images/office-mumbai.jpg',
+    },
+    {
+      id: 3,
+      title: 'Risk Management & Governance',
+      desc: 'Structured downside assessment, continuous position monitoring, and transparent communication with stakeholders.',
+      imageUrl: '/images/office-boardroom.jpg',
+    },
+  ]);
+
   useEffect(() => {
     fetch('/api/content', { cache: 'no-store' })
       .then((r) => r.json())
       .then((data) => {
         if (Array.isArray(data?.principles) && data.principles.length > 0) {
           setPrinciples(data.principles);
+        }
+        if (Array.isArray(data?.servicesData) && data.servicesData.length > 0) {
+          setServices(data.servicesData);
         }
       })
       .catch(() => {});
@@ -182,30 +206,21 @@ export default function HomePage() {
             </div>
           </Reveal>
           <div className="grid-3">
-            <Reveal delay={0}>
-              <div className="card">
-                <h3>Fundamental Business Research</h3>
-                <p>
-                  In-depth primary and secondary research evaluating business models, competitive positioning, industry structure, and management governance.
-                </p>
+            {services.map((s, i) => (
+              <div key={s.id || i} className="card" style={{ padding: 0, overflow: 'hidden' }}>
+                {s.imageUrl && (
+                  <img
+                    src={s.imageUrl}
+                    alt={s.title}
+                    style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }}
+                  />
+                )}
+                <div style={{ padding: '2rem' }}>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
               </div>
-            </Reveal>
-            <Reveal delay={70}>
-              <div className="card">
-                <h3>Long-Term Portfolio Construction</h3>
-                <p>
-                  Thoughtful capital allocation focused on building concentrated, high-conviction portfolios designed for multi-year compounding.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={140}>
-              <div className="card">
-                <h3>Risk Management &amp; Governance</h3>
-                <p>
-                  Structured downside assessment, continuous position monitoring, and transparent communication with stakeholders.
-                </p>
-              </div>
-            </Reveal>
+            ))}
           </div>
         </div>
       </section>
