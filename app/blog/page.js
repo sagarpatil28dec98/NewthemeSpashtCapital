@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 const DEFAULT_HEADER = {
   eyebrow: 'General Education',
@@ -60,12 +61,14 @@ export default function BlogPage() {
         <div className="container">
           <div className="grid-3">
             {posts.map((post, i) => (
-              <article key={post.id || i} className="card">
+              <Link key={post.id || i} href={`/blog/${post.id || i + 1}`} className="card" style={{ display: 'block' }}>
                 <span className="eyebrow">{post.category}</span>
                 <h3>{post.title}</h3>
                 <p style={{ marginBottom: '1rem' }}>{post.summary}</p>
-                <p style={{ fontSize: '0.85rem', color: 'var(--slate-500)' }}>General Educational Note</p>
-              </article>
+                <span style={{ color: 'var(--gold-500)', fontWeight: 600, fontSize: '0.9rem' }}>
+                  Read Article &rarr;
+                </span>
+              </Link>
             ))}
           </div>
         </div>

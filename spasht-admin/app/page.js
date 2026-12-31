@@ -169,7 +169,7 @@ export default function AdminDashboard() {
     { id: 3, title: 'Team & Boardroom', desc: 'Our boardroom where investment theses are debated, risk parameters are set, and governance reviews take place.', photoUrl: '/images/office-boardroom.jpg' },
   ]);
   const [inquiries] = useState(INITIAL_INQUIRIES);
-  const [newPost, setNewPost] = useState({ category: '', title: '', summary: '' });
+  const [newPost, setNewPost] = useState({ category: '', title: '', summary: '', content: '' });
 
   const handleImageUpload = (file, onLoadUrl) => {
     if (!file) return;
@@ -576,7 +576,9 @@ export default function AdminDashboard() {
               <label>Title</label>
               <input value={newPost.title} onChange={(e) => setNewPost({ ...newPost, title: e.target.value })} placeholder="Article title" required />
               <label>Summary</label>
-              <textarea rows="3" value={newPost.summary} onChange={(e) => setNewPost({ ...newPost, summary: e.target.value })} required />
+              <textarea rows="2" value={newPost.summary} onChange={(e) => setNewPost({ ...newPost, summary: e.target.value })} required />
+              <label>Full Educational Article</label>
+              <textarea rows="4" value={newPost.content || ''} onChange={(e) => setNewPost({ ...newPost, content: e.target.value })} placeholder="Detailed educational content (general education only)" />
               <button type="submit" className="btn btn-primary">Add Article</button>
             </form>
 
