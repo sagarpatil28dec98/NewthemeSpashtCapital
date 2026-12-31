@@ -164,9 +164,9 @@ export default function AdminDashboard() {
     subtitle: 'A glimpse into our Mumbai office and collaborative research environment.',
   });
   const [gallery, setGallery] = useState([
-    { id: 1, title: 'Mumbai Office', photoUrl: '/images/office-mumbai.jpg' },
-    { id: 2, title: 'Research Library', photoUrl: '/images/office-library.jpg' },
-    { id: 3, title: 'Team & Boardroom', photoUrl: '/images/office-boardroom.jpg' },
+    { id: 1, title: 'Mumbai Office', desc: 'Our Mumbai office is designed for focused, independent research and collaborative investment discussions.', photoUrl: '/images/office-mumbai.jpg' },
+    { id: 2, title: 'Research Library', desc: 'A dedicated reading and research space housing annual reports, industry studies, and financial archives.', photoUrl: '/images/office-library.jpg' },
+    { id: 3, title: 'Team & Boardroom', desc: 'Our boardroom where investment theses are debated, risk parameters are set, and governance reviews take place.', photoUrl: '/images/office-boardroom.jpg' },
   ]);
   const [inquiries] = useState(INITIAL_INQUIRIES);
   const [newPost, setNewPost] = useState({ category: '', title: '', summary: '' });
@@ -679,6 +679,13 @@ export default function AdminDashboard() {
                 <input
                   value={g.title}
                   onChange={(e) => setGallery((prev) => prev.map((x) => (x.id === g.id ? { ...x, title: e.target.value } : x)))}
+                />
+                <label>Description</label>
+                <textarea
+                  rows="2"
+                  value={g.desc || ''}
+                  placeholder="Description shown when user clicks this workspace photo"
+                  onChange={(e) => setGallery((prev) => prev.map((x) => (x.id === g.id ? { ...x, desc: e.target.value } : x)))}
                 />
                 {g.photoUrl && (
                   <img src={g.photoUrl} alt={g.title} style={{ width: '240px', height: '160px', objectFit: 'cover', borderRadius: '6px', marginBottom: '0.75rem' }} />

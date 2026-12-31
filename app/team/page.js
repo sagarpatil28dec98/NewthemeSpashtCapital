@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 const DEFAULT_TEAM_HEADER = {
   eyebrow: 'Leadership',
@@ -95,12 +96,12 @@ export default function TeamPage() {
           </div>
           <div className="gallery-grid">
             {gallery.map((g, i) => (
-              <div key={g.id || i} className="gallery-item">
+              <Link key={g.id || i} href={`/gallery/${g.id || i + 1}`} className="gallery-item" style={{ display: 'block' }}>
                 {g.photoUrl && <img src={g.photoUrl} alt={g.title} />}
                 <div className="gallery-overlay">
                   <div className="gallery-caption">{g.title}</div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

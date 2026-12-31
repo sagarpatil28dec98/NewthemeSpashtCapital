@@ -296,28 +296,28 @@ export default function HomePage() {
           </Reveal>
           <div className="gallery-grid">
             <Reveal delay={0}>
-              <div className="gallery-item">
+              <Link href="/gallery/1" className="gallery-item" style={{ display: 'block' }}>
                 <img src="/images/office-mumbai.jpg" alt="Spasht Capital Mumbai Office" />
                 <div className="gallery-overlay">
                   <div className="gallery-caption">Mumbai Office</div>
                 </div>
-              </div>
+              </Link>
             </Reveal>
             <Reveal delay={70}>
-              <div className="gallery-item">
+              <Link href="/gallery/2" className="gallery-item" style={{ display: 'block' }}>
                 <img src="/images/office-library.jpg" alt="Research Library" />
                 <div className="gallery-overlay">
                   <div className="gallery-caption">Research Library</div>
                 </div>
-              </div>
+              </Link>
             </Reveal>
             <Reveal delay={140}>
-              <div className="gallery-item">
+              <Link href="/gallery/3" className="gallery-item" style={{ display: 'block' }}>
                 <img src="/images/office-boardroom.jpg" alt="Team and Boardroom" />
                 <div className="gallery-overlay">
                   <div className="gallery-caption">Team &amp; Boardroom</div>
                 </div>
-              </div>
+              </Link>
             </Reveal>
           </div>
         </div>
