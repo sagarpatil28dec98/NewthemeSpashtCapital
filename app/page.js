@@ -37,6 +37,23 @@ const SLIDES = [
 export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [formStatus, setFormStatus] = useState('');
+  const [principles, setPrinciples] = useState([
+    { id: 1, num: '01', title: 'Research before conviction.', desc: 'Every position begins with groundwork on the business, its industry and the people running it.' },
+    { id: 2, num: '02', title: 'Clarity over complexity.', desc: 'Investors should know what they own, why they own it, and what it costs them.' },
+    { id: 3, num: '03', title: 'Discipline on risk.', desc: 'We decide in advance what we can lose before we think about what we can make.' },
+    { id: 4, num: '04', title: 'Alignment.', desc: "Our own capital will sit alongside our investors' capital." },
+  ]);
+
+  useEffect(() => {
+    fetch('/api/content', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data?.principles) && data.principles.length > 0) {
+          setPrinciples(data.principles);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -117,34 +134,13 @@ export default function HomePage() {
             </div>
           </Reveal>
           <div className="grid-4">
-            <Reveal delay={0}>
-              <div className="card">
-                <div className="card-number">01</div>
-                <h3>Research before conviction.</h3>
-                <p>Every position begins with groundwork on the business, its industry and the people running it.</p>
+            {principles.map((p, i) => (
+              <div key={p.id || i} className="card">
+                <div className="card-number">{p.num}</div>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
               </div>
-            </Reveal>
-            <Reveal delay={70}>
-              <div className="card">
-                <div className="card-number">02</div>
-                <h3>Clarity over complexity.</h3>
-                <p>Investors should know what they own, why they own it, and what it costs them.</p>
-              </div>
-            </Reveal>
-            <Reveal delay={140}>
-              <div className="card">
-                <div className="card-number">03</div>
-                <h3>Discipline on risk.</h3>
-                <p>We decide in advance what we can lose before we think about what we can make.</p>
-              </div>
-            </Reveal>
-            <Reveal delay={210}>
-              <div className="card">
-                <div className="card-number">04</div>
-                <h3>Alignment.</h3>
-                <p>Our own capital will sit alongside our investors’ capital.</p>
-              </div>
-            </Reveal>
+            ))}
           </div>
         </div>
       </section>
