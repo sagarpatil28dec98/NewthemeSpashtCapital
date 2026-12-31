@@ -1,15 +1,40 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
+const DEFAULT_FOOTER = {
+  brandName: 'Spasht Capital',
+  brandSub: 'Private Limited',
+  footerDesc: 'A Mumbai-based investment management firm building long-term, research-led portfolios for sophisticated investors.',
+  footerPhone: '+91 22-40053344',
+  footerLocation: 'Mumbai, India',
+  disclaimer:
+    'Spasht Capital Private Limited [has applied / is applying] to SEBI for registration of an Alternative Investment Fund. Nothing on this website is an offer, invitation or solicitation to subscribe to units of any fund. Any such offer will be made only to eligible investors, privately, through a placement memorandum. Content on this website is general information and is not investment advice.',
+  copyright: '© 2026 Spasht Capital Private Limited. All rights reserved.',
+};
+
 export default function Footer() {
+  const [footer, setFooter] = useState(DEFAULT_FOOTER);
+
+  useEffect(() => {
+    fetch('/api/content', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.brandFooter) setFooter((prev) => ({ ...prev, ...data.brandFooter }));
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <div className="brand-name">Spasht Capital Private Limited</div>
-            <p>
-              A Mumbai-based investment management firm building long-term, research-led portfolios for sophisticated investors.
-            </p>
+            <div className="brand-name">
+              {footer.brandName} {footer.brandSub}
+            </div>
+            <p>{footer.footerDesc}</p>
           </div>
           <div className="footer-col">
             <h4>Navigation</h4>
@@ -24,8 +49,8 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Contact</h4>
             <ul>
-              <li><a href="tel:+912240053344">+91 22-40053344</a></li>
-              <li>Mumbai, India</li>
+              <li><a href={`tel:${footer.footerPhone.replace(/\s+/g, '')}`}>{footer.footerPhone}</a></li>
+              <li>{footer.footerLocation}</li>
               <li><Link href="/contact">General Inquiry Form</Link></li>
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
               <li><Link href="/terms">Terms &amp; Conditions</Link></li>
@@ -33,13 +58,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-disclaimer">
-          Spasht Capital Private Limited [has applied / is applying] to SEBI for registration of an Alternative Investment Fund. Nothing on this website is an offer, invitation or solicitation to subscribe to units of any fund. Any such offer will be made only to eligible investors, privately, through a placement memorandum. Content on this website is general information and is not investment advice.
-        </div>
+        <div className="footer-disclaimer">{footer.disclaimer}</div>
 
         <div className="footer-bottom">
-          <span>&copy; 2026 Spasht Capital Private Limited. All rights reserved.</span>
-          <span>Mumbai, India</span>
+          <span>{footer.copyright}</span>
+          <span>{footer.footerLocation}</span>
         </div>
       </div>
     </footer>

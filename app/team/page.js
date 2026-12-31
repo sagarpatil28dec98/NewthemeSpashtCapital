@@ -1,98 +1,107 @@
-import Reveal from '../../components/Reveal';
+'use client';
 
-export const metadata = {
-  title: 'Founding Team | Spasht Capital Private Limited',
-  description: 'Meet the founding directors of Spasht Capital Private Limited in Mumbai.',
+import { useEffect, useState } from 'react';
+
+const DEFAULT_TEAM_HEADER = {
+  eyebrow: 'Leadership',
+  heading: 'Founding Team',
+  subtitle: 'Spasht Capital Private Limited is led by its founding directors.',
 };
 
+const DEFAULT_TEAM = [
+  {
+    id: 1,
+    name: 'Siddhant Karnawat',
+    role: 'Founder and Director',
+    bio: 'Founder and Director at Spasht Capital Private Limited. Background, experience, and qualifications profile to be updated.',
+    photoUrl: '/images/siddhant-karnawat.jpg',
+  },
+  {
+    id: 2,
+    name: 'Vedant Pankaj Karnawat',
+    role: 'Director',
+    bio: 'Director at Spasht Capital Private Limited. Background, experience, and qualifications profile to be updated.',
+    photoUrl: '/images/vedant-karnawat.jpg',
+  },
+];
+
+const DEFAULT_GALLERY_HEADER = {
+  eyebrow: 'Our Workspace',
+  heading: 'Office & Environment',
+  subtitle: 'A glimpse into our Mumbai office and collaborative research environment.',
+};
+
+const DEFAULT_GALLERY = [
+  { id: 1, title: 'Mumbai Office', photoUrl: '/images/office-mumbai.jpg' },
+  { id: 2, title: 'Research Library', photoUrl: '/images/office-library.jpg' },
+  { id: 3, title: 'Team & Boardroom', photoUrl: '/images/office-boardroom.jpg' },
+];
+
 export default function TeamPage() {
+  const [teamHeader, setTeamHeader] = useState(DEFAULT_TEAM_HEADER);
+  const [team, setTeam] = useState(DEFAULT_TEAM);
+  const [galleryHeader, setGalleryHeader] = useState(DEFAULT_GALLERY_HEADER);
+  const [gallery, setGallery] = useState(DEFAULT_GALLERY);
+
+  useEffect(() => {
+    fetch('/api/content', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.teamHeader) setTeamHeader(data.teamHeader);
+        if (Array.isArray(data?.team) && data.team.length > 0) setTeam(data.team);
+        if (data?.galleryHeader) setGalleryHeader(data.galleryHeader);
+        if (Array.isArray(data?.gallery) && data.gallery.length > 0) setGallery(data.gallery);
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Leadership</span>
-          <h1>Founding Team</h1>
-          <p>Spasht Capital Private Limited is led by its founding directors.</p>
+          <span className="eyebrow">{teamHeader.eyebrow}</span>
+          <h1>{teamHeader.heading}</h1>
+          <p>{teamHeader.subtitle}</p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           <div className="grid-2">
-            <Reveal delay={0}>
-              <div className="team-card">
-                <div className="team-photo-wrap">
-                  <img
-                    src="/images/siddhant-karnawat.jpg"
-                    alt="Siddhant Karnawat — Founder and Director"
-                    className="team-photo"
-                  />
-                </div>
+            {team.map((m, i) => (
+              <div key={m.id || i} className="team-card">
+                {m.photoUrl && (
+                  <div className="team-photo-wrap">
+                    <img src={m.photoUrl} alt={m.name} className="team-photo" />
+                  </div>
+                )}
                 <div className="team-info">
-                  <div className="team-role">Founder and Director</div>
-                  <h3>Siddhant Karnawat</h3>
-                  <p>
-                    Founder and Director at Spasht Capital Private Limited. Background, experience, and qualifications profile to be updated.
-                  </p>
+                  <div className="team-role">{m.role}</div>
+                  <h3>{m.name}</h3>
+                  <p>{m.bio}</p>
                 </div>
               </div>
-            </Reveal>
-            <Reveal delay={70}>
-              <div className="team-card">
-                <div className="team-photo-wrap">
-                  <img
-                    src="/images/vedant-karnawat.jpg"
-                    alt="Vedant Pankaj Karnawat — Director"
-                    className="team-photo"
-                  />
-                </div>
-                <div className="team-info">
-                  <div className="team-role">Director</div>
-                  <h3>Vedant Pankaj Karnawat</h3>
-                  <p>
-                    Director at Spasht Capital Private Limited. Background, experience, and qualifications profile to be updated.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="section section-alt">
         <div className="container">
-          <Reveal>
-            <div className="section-header">
-              <span className="eyebrow">Our Workspace</span>
-              <h2>Office &amp; Environment</h2>
-              <p>A glimpse into our Mumbai office and collaborative research environment.</p>
-            </div>
-          </Reveal>
+          <div className="section-header">
+            <span className="eyebrow">{galleryHeader.eyebrow}</span>
+            <h2>{galleryHeader.heading}</h2>
+            <p>{galleryHeader.subtitle}</p>
+          </div>
           <div className="gallery-grid">
-            <Reveal delay={0}>
-              <div className="gallery-item">
-                <img src="/images/office-mumbai.jpg" alt="Spasht Capital Mumbai Office" />
+            {gallery.map((g, i) => (
+              <div key={g.id || i} className="gallery-item">
+                {g.photoUrl && <img src={g.photoUrl} alt={g.title} />}
                 <div className="gallery-overlay">
-                  <div className="gallery-caption">Mumbai Office</div>
+                  <div className="gallery-caption">{g.title}</div>
                 </div>
               </div>
-            </Reveal>
-            <Reveal delay={70}>
-              <div className="gallery-item">
-                <img src="/images/office-library.jpg" alt="Research Library" />
-                <div className="gallery-overlay">
-                  <div className="gallery-caption">Research Library</div>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={140}>
-              <div className="gallery-item">
-                <img src="/images/office-boardroom.jpg" alt="Team and Boardroom" />
-                <div className="gallery-overlay">
-                  <div className="gallery-caption">Team &amp; Boardroom</div>
-                </div>
-              </div>
-            </Reveal>
+            ))}
           </div>
         </div>
       </section>

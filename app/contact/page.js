@@ -1,10 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
+
+const DEFAULT_CONTACT = {
+  eyebrow: 'Contact Us',
+  heading: 'General Inquiries',
+  subtitle: 'Reach out to our Mumbai office for general corporate inquiries.',
+  officeEyebrow: 'Office Details',
+  company: 'Spasht Capital Private Limited',
+  officeDesc: 'For general corporate inquiries, please reach out to our Mumbai office using the contact details or the form.',
+  phone: '+91 22-40053344',
+  location: 'Mumbai, Maharashtra, India',
+};
 
 export default function ContactPage() {
   const [formStatus, setFormStatus] = useState('');
+  const [contact, setContact] = useState(DEFAULT_CONTACT);
+
+  useEffect(() => {
+    fetch('/api/content', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.contactData) setContact((prev) => ({ ...prev, ...data.contactData }));
+      })
+      .catch(() => {});
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -18,9 +39,9 @@ export default function ContactPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Contact Us</span>
-          <h1>General Inquiries</h1>
-          <p>Reach out to our Mumbai office for general corporate inquiries.</p>
+          <span className="eyebrow">{contact.eyebrow}</span>
+          <h1>{contact.heading}</h1>
+          <p>{contact.subtitle}</p>
         </div>
       </section>
 
@@ -28,24 +49,22 @@ export default function ContactPage() {
         <div className="container">
           <div className="contact-wrapper">
             <Reveal className="contact-details">
-              <span className="eyebrow">Office Details</span>
-              <h2>Spasht Capital Private Limited</h2>
-              <p>
-                For general corporate inquiries, please reach out to our Mumbai office using the contact details or the form.
-              </p>
+              <span className="eyebrow">{contact.officeEyebrow}</span>
+              <h2>{contact.company}</h2>
+              <p>{contact.officeDesc}</p>
               <div className="contact-item">
                 <div className="contact-label">Company</div>
-                <div className="contact-value">Spasht Capital Private Limited</div>
+                <div className="contact-value">{contact.company}</div>
               </div>
               <div className="contact-item">
                 <div className="contact-label">Telephone</div>
                 <div className="contact-value">
-                  <a href="tel:+912240053344">+91 22-40053344</a>
+                  <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
                 </div>
               </div>
               <div className="contact-item">
                 <div className="contact-label">Location</div>
-                <div className="contact-value">Mumbai, Maharashtra, India</div>
+                <div className="contact-value">{contact.location}</div>
               </div>
             </Reveal>
 
