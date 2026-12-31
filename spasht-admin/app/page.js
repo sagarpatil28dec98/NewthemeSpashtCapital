@@ -211,99 +211,103 @@ export default function AdminDashboard() {
     );
   }
 
-  return (
-    <>
-      <header className="admin-header">
-        <strong>Spasht Capital Private Limited — Admin Panel</strong>
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          {saveMsg && <span style={{ fontSize: '0.85rem', color: '#d1fae5' }}>{saveMsg}</span>}
-          <button
-            className="btn btn-primary"
-            onClick={async () => {
-              setSaveMsg('Saving...');
-              try {
-                const res = await fetch('https://newthemespashtcapital.onrender.com/api/content', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    homeData,
-                    aboutData,
-                    principlesHeader,
-                    principles,
-                    servicesHeader,
-                    servicesData,
-                    teamHeader,
-                    team,
-                    galleryHeader,
-                    gallery,
-                    insightsHeader,
-                    posts,
-                    contactData,
-                    brandFooter,
-                  }),
-                });
-                setSaveMsg(res.ok ? 'Saved!' : 'Save failed');
-              } catch {
-                setSaveMsg('Website server offline (start port 3000)');
-              }
-            }}
-          >
-            Save Changes
-          </button>
-          <button className="btn btn-secondary" onClick={() => setAuth(false)}>Sign Out</button>
-        </div>
-      </header>
+  const NAV_ITEMS = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About Us' },
+    { id: 'principles', label: `How We Work (${principles.length})` },
+    { id: 'services', label: `Services (${servicesData.length})` },
+    { id: 'team', label: `Team (${team.length})` },
+    { id: 'gallery', label: `Office Gallery (${gallery.length})` },
+    { id: 'blog', label: `Insights (${posts.length})` },
+    { id: 'inquiries', label: `Contact Us (${inquiries.length})` },
+    { id: 'footer', label: 'Logo & Footer' },
+  ];
 
-      <div className="admin-container">
-        {toast && (
-          <div
-            style={{
-              position: 'fixed',
-              bottom: '24px',
-              right: '24px',
-              background: '#0d241c',
-              color: '#fff',
-              padding: '0.85rem 1.25rem',
-              borderRadius: '6px',
-              borderLeft: '4px solid #b89550',
-              boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
-              zIndex: 9999,
-              fontWeight: 600,
-              fontSize: '0.9rem',
-            }}
-          >
-            {toast}
-          </div>
-        )}
-        <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-          <button className={`btn ${tab === 'home' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('home')}>
-            Home
-          </button>
-          <button className={`btn ${tab === 'about' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('about')}>
-            About Us
-          </button>
-          <button className={`btn ${tab === 'principles' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('principles')}>
-            How We Work ({principles.length})
-          </button>
-          <button className={`btn ${tab === 'services' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('services')}>
-            Services ({servicesData.length})
-          </button>
-          <button className={`btn ${tab === 'team' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('team')}>
-            Team ({team.length})
-          </button>
-          <button className={`btn ${tab === 'gallery' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('gallery')}>
-            Office Gallery ({gallery.length})
-          </button>
-          <button className={`btn ${tab === 'blog' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('blog')}>
-            Insights ({posts.length})
-          </button>
-          <button className={`btn ${tab === 'inquiries' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('inquiries')}>
-            Contact Us ({inquiries.length})
-          </button>
-          <button className={`btn ${tab === 'footer' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab('footer')}>
-            Logo &amp; Footer
-          </button>
+  return (
+    <div className="admin-shell">
+      <aside className="admin-sidebar">
+        <div className="sidebar-brand">
+          <h2>Spasht Capital</h2>
+          <span>Admin Panel</span>
         </div>
+        <nav className="sidebar-nav">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              className={`sidebar-item ${tab === item.id ? 'active' : ''}`}
+              onClick={() => setTab(item.id)}
+            >
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      <div className="admin-main">
+        <header className="admin-topbar">
+          <strong style={{ fontSize: '1.05rem' }}>
+            {NAV_ITEMS.find((x) => x.id === tab)?.label || 'Dashboard'}
+          </strong>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+            {saveMsg && <span style={{ fontSize: '0.85rem', color: '#059669', fontWeight: 600 }}>{saveMsg}</span>}
+            <button
+              className="btn btn-primary"
+              onClick={async () => {
+                setSaveMsg('Saving...');
+                try {
+                  const res = await fetch('https://newthemespashtcapital.onrender.com/api/content', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      homeData,
+                      aboutData,
+                      principlesHeader,
+                      principles,
+                      servicesHeader,
+                      servicesData,
+                      teamHeader,
+                      team,
+                      galleryHeader,
+                      gallery,
+                      insightsHeader,
+                      posts,
+                      contactData,
+                      brandFooter,
+                    }),
+                  });
+                  setSaveMsg(res.ok ? 'Saved!' : 'Save failed');
+                } catch {
+                  setSaveMsg('Website server offline');
+                }
+              }}
+            >
+              Save Changes
+            </button>
+            <button className="btn btn-secondary" onClick={() => setAuth(false)}>Sign Out</button>
+          </div>
+        </header>
+
+        <div className="admin-content">
+          {toast && (
+            <div
+              style={{
+                position: 'fixed',
+                bottom: '24px',
+                right: '24px',
+                background: '#0d241c',
+                color: '#fff',
+                padding: '0.85rem 1.25rem',
+                borderRadius: '6px',
+                borderLeft: '4px solid #b89550',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+                zIndex: 9999,
+                fontWeight: 600,
+                fontSize: '0.9rem',
+              }}
+            >
+              {toast}
+            </div>
+          )}
 
         {tab === 'home' && (
           <>
@@ -713,7 +717,8 @@ export default function AdminDashboard() {
             </div>
           </>
         )}
+        </div>
       </div>
-    </>
+    </div>
   );
 }
