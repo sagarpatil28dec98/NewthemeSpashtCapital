@@ -245,7 +245,7 @@ export default function HomePage() {
           </Reveal>
           <div className="grid-2">
             <Reveal delay={0}>
-              <div className="team-card">
+              <Link href="/team/1" className="team-card" style={{ display: 'flex' }}>
                 <div className="team-photo-wrap">
                   <img
                     src="/images/siddhant-karnawat.jpg"
@@ -259,11 +259,14 @@ export default function HomePage() {
                   <p>
                     Founder and Director at Spasht Capital Private Limited. Background, experience, and qualifications profile to be updated.
                   </p>
+                  <span style={{ display: 'inline-block', marginTop: '0.75rem', color: 'var(--gold-500)', fontWeight: 600, fontSize: '0.9rem' }}>
+                    View Profile &rarr;
+                  </span>
                 </div>
-              </div>
+              </Link>
             </Reveal>
             <Reveal delay={70}>
-              <div className="team-card">
+              <Link href="/team/2" className="team-card" style={{ display: 'flex' }}>
                 <div className="team-photo-wrap">
                   <img
                     src="/images/vedant-karnawat.jpg"
@@ -277,8 +280,11 @@ export default function HomePage() {
                   <p>
                     Director at Spasht Capital Private Limited. Background, experience, and qualifications profile to be updated.
                   </p>
+                  <span style={{ display: 'inline-block', marginTop: '0.75rem', color: 'var(--gold-500)', fontWeight: 600, fontSize: '0.9rem' }}>
+                    View Profile &rarr;
+                  </span>
                 </div>
-              </div>
+              </Link>
             </Reveal>
           </div>
         </div>

@@ -640,6 +640,13 @@ export default function AdminDashboard() {
                   value={m.bio}
                   onChange={(e) => setTeam((prev) => prev.map((x) => (x.id === m.id ? { ...x, bio: e.target.value } : x)))}
                 />
+                <label>Full Profile / Experience &amp; Qualifications</label>
+                <textarea
+                  rows="4"
+                  value={m.details || ''}
+                  placeholder="Detailed background, experience, and qualifications (no past investment returns)"
+                  onChange={(e) => setTeam((prev) => prev.map((x) => (x.id === m.id ? { ...x, details: e.target.value } : x)))}
+                />
                 <button
                   className="btn btn-secondary"
                   onClick={() => { setTeam((prev) => prev.filter((x) => x.id !== m.id)); notify('Removed: Team Member'); }}

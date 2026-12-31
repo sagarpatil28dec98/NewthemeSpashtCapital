@@ -70,7 +70,12 @@ export default function TeamPage() {
         <div className="container">
           <div className="grid-2">
             {team.map((m, i) => (
-              <div key={m.id || i} className="team-card">
+              <Link
+                key={m.id || i}
+                href={`/team/${m.id || i + 1}`}
+                className="team-card"
+                style={{ display: 'flex' }}
+              >
                 {m.photoUrl && (
                   <div className="team-photo-wrap">
                     <img src={m.photoUrl} alt={m.name} className="team-photo" />
@@ -80,8 +85,11 @@ export default function TeamPage() {
                   <div className="team-role">{m.role}</div>
                   <h3>{m.name}</h3>
                   <p>{m.bio}</p>
+                  <span style={{ display: 'inline-block', marginTop: '0.75rem', color: 'var(--gold-500)', fontWeight: 600, fontSize: '0.9rem' }}>
+                    View Profile &rarr;
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
